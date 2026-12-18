@@ -1,0 +1,48 @@
+name: Refresh daily horoscopes
+on:
+  schedule:
+    - cron: '37 3 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/feed.yml]
+
+permissions:
+  contents: write
+concurrency: daily-horoscopes
+
+jobs:
+  refresh:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Fetch and validate Zodiac Timeline RSS
+        run: |
+          curl --fail --silent --show-error --retry 3 --max-time 35 --max-filesize 524288 https://zodiactimeline.com/feed.xml -o feed.xml
+          python3 - <<'PY'
+          import datetime, xml.etree.ElementTree as ET
+          today = datetime.datetime.now(datetime.timezone.utc).date()
+          signs = set('aries taurus gemini cancer leo virgo libra scorpio sagittarius capricorn aquarius pisces'.split())
+          items = ET.parse('feed.xml').findall('./channel/item')
+          for delta in (0, 1):
+              day = str(today + datetime.timedelta(days=delta))
+              have = {i.findtext('{*}sign') for i in items if i.findtext('{*}date') == day and i.findtext('description', '').strip()}
+              if have != signs:
+                  raise SystemExit(f'Incomplete feed for {day}')
+          PY
+      - name: Update only the feed branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo="repos/$GITHUB_REPOSITORY"
+          if ! gh api "$repo/git/ref/heads/feed" --silent; then
+            gh api --method POST "$repo/git/refs" -f ref=refs/heads/feed -f sha="$GITHUB_SHA" --silent
+          fi
+          file="$repo/contents/feed.xml"
+          args=()
+          if sha=$(gh api "$file?ref=feed" --jq .sha); then
+            if [[ "$sha" == "$(git hash-object feed.xml)" ]]; then exit 0; fi
+            args+=(-f "sha=$sha")
+          fi
+          base64 -w0 feed.xml > encoded
+          gh api --method PUT "$file" -f branch=feed -f message='Refresh Zodiac Timeline feed' -F content=@encoded "${args[@]}" --silent
