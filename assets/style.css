@@ -70,3 +70,7 @@ p{margin-top:12px;font-size:16px;line-height:1.45}
 .open article {animation: reading .55s ease-out}
 @keyframes reading {from{opacity:0;translate:0 14px}to{opacity:1;translate:0}}
 .moon-wrap,.brand{display:contents}
+article{max-height:76%;overflow:auto;scrollbar-width:thin;scrollbar-color:#efd09866 transparent}
+.credit,.retry{color:var(--gold);display:block;font:14px Georgia,serif;margin-top:16px;text-underline-offset:4px}
+.retry{text-decoration:underline}
+@media(max-aspect-ratio:4/5){article{max-height:43%}.retry{margin-inline:auto}}
