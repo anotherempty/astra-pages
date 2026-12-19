@@ -30,7 +30,7 @@ main:not(.open) .sign:hover svg,.open .sign.active svg{opacity:.28}
 .open .sign:not(.active),.open #center{opacity:0;pointer-events:none}
 #center{display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;transition:.55s}
 #moon{width:17%;height:14%;filter:drop-shadow(0 0 14px #ffc27255)}
-h1{font-weight:400;text-align:center;letter-spacing:-.04em;font-size:min(7.7svh,7.9vw);line-height:.97;margin:1% 0 3.6%;text-shadow:0 0 30px #fff0cb30}
+.wheel-title{font-weight:400;text-align:center;letter-spacing:-.04em;font-size:min(7.7svh,7.9vw);line-height:.97;margin:1% 0 3.6%;text-shadow:0 0 30px #fff0cb30}
 small{color:var(--gold)}
 #center small{font-size:clamp(10px,min(1.55vh,1.65vw),15px);display:flex;align-items:center;gap:12px}
 #center small:before,#center small:after{content:'';width:3vw;height:1px;background:linear-gradient(90deg,transparent,#d3af76)}
@@ -44,7 +44,7 @@ display:flex;flex-direction:column;padding-block:4vh 8px;border-bottom:calc(4vh 
 article>*{flex:none}
 article>small{margin-top:auto}
 article>.credit{margin-bottom:auto}
-h2{font-weight:400;font-size:clamp(46px,6vw,98px);font-size:min(clamp(44px,9vh,98px),19cqi);margin:16px 0 6px;letter-spacing:-.04em}
+.sign-title{font-weight:400;font-size:clamp(46px,6vw,98px);font-size:min(clamp(44px,9vh,98px),19cqi);margin:16px 0 6px;letter-spacing:-.04em}
 p{font-size:clamp(17px,min(2.4vh,4.9cqi),24px);line-height:1.55;color:#f6f5f2;margin:24px 0 0}
 #range{color:var(--gold);font-style:italic;font-size:18px}
 #prev,#next{position:absolute;top:50%;transform:translateY(calc(var(--size) / -2));left:1vw}
@@ -61,11 +61,11 @@ strong svg{width:38px;height:38px}
 #center small{font-size:9px;letter-spacing:1.3px;gap:4px}
 article{top:calc(27% + min(29vw,16vh) + 10px);bottom:calc(2vh + 50px);left:9%;width:82%;text-align:center;border-bottom:0;padding-block:4px 8px}
 #prev,#next{top:27%}
-h2{margin:6px 0;font-size:40px;font-size:min(40px,19cqi)}
+.sign-title{margin:6px 0;font-size:40px;font-size:min(40px,19cqi)}
 p{margin-top:12px;font-size:16px;line-height:1.45}
 #back{bottom:2vh}
 }
-@media(max-height:530px){header{padding:8px 2vw}article{padding-block:12px 4px;border-bottom-width:48px}h2{font-size:36px;font-size:min(36px,19cqi);margin:4px 0}p{margin-top:8px;font-size:16px;line-height:1.35}#back{bottom:0}}
+@media(max-height:530px){header{padding:8px 2vw}article{padding-block:12px 4px;border-bottom-width:48px}.sign-title{font-size:36px;font-size:min(36px,19cqi);margin:4px 0}p{margin-top:8px;font-size:16px;line-height:1.35}#back{bottom:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .sign.bottom span{top:93%} .sign span{line-height:1} @media(max-height:600px){.sign span{font-size:13px}}
 .sign:disabled {color:inherit;cursor:default}
@@ -75,3 +75,17 @@ p{margin-top:12px;font-size:16px;line-height:1.45}
 .credit,.retry{color:var(--gold);display:block;font:14px Georgia,serif;margin-top:16px;text-underline-offset:4px}
 .retry{text-decoration:underline}
 @media(max-aspect-ratio:4/5){.retry{margin-inline:auto}}
+
+/* Text navigation remains usable before the interactive wheel starts. */
+#guide{position:fixed;inset:0;overflow:auto;text-align:center;padding:6vh 5vw;animation:reveal-guide .3s .8s both}
+@keyframes reveal-guide{from{opacity:0}to{opacity:1}}
+#guide h1{font-size:clamp(28px,5vw,54px);line-height:1.2;margin:1em auto .5em}
+#guide p,#guide nav{max-width:44rem;margin:1.5em auto;line-height:1.6}
+#guide nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem}
+#guide a{color:var(--gold);text-decoration:none}
+#guide nav a{border:1px solid #efd09855;border-radius:8px;padding:.75em}
+#guide small{display:block;color:#fff8ec;letter-spacing:normal}
+#guide a:hover{text-decoration:underline}
+a.sign{text-align:center;touch-action:manipulation}
+a.sign:focus-visible{outline:1px solid var(--gold)}
+.open a.sign{pointer-events:none}
